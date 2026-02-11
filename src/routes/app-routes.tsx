@@ -14,6 +14,7 @@ import {
   CreateInvoicePage,
   EditInvoicePage,
 } from '@/modules/invoices';
+import { NotesPage, NoteDetailPage, CreateNotePage, EditNotePage } from '@/modules/notes';
 import { TaskManagerPage } from '@/modules/task-manager';
 import { ProfilePage } from '@/modules/profile';
 import { UsersTablePage } from '@/modules/iam';
@@ -88,6 +89,10 @@ export const AppRoutes = () => {
                 <Route path="/invoices/create-invoice" element={<CreateInvoicePage />} />
                 <Route path="/invoices/:invoiceId/edit" element={<EditInvoicePage />} />
                 <Route path="/invoices/:invoiceId" element={<InvoiceDetailsPage />} />
+                <Route path="/notes" element={<NotesPage />} />
+                <Route path="/notes/create" element={<CreateNotePage />} />
+                <Route path="/notes/:noteId/edit" element={<EditNotePage />} />
+                <Route path="/notes/:noteId" element={<NoteDetailPage />} />
                 <Route path="/file-manager/my-files" element={<FileManagerMyFilesPage />} />
                 <Route path="/file-manager/shared-files" element={<SharedWithMePage />} />
                 <Route path="/file-manager/trash" element={<TrashPage />} />

@@ -22,7 +22,8 @@ export interface MenuItem {
     | 'ChartNoAxesCombined'
     | 'Folder'
     | 'ReceiptText'
-    | 'MessageSquareText';
+    | 'MessageSquareText'
+    | 'StickyNote';
   children?: MenuItem[];
 
   roles?: string | string[];

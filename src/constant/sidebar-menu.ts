@@ -42,7 +42,9 @@ export const menuItems: MenuItem[] = [
   createMenuItem('invoices', 'INVOICES', '/invoices', 'ReceiptText', {
     isIntegrated: true,
   }),
-
+  createMenuItem('notes', 'NOTES', '/notes', 'StickyNote', {
+    isIntegrated: true,
+  }),
   createMenuItem('task-manager', 'TASK_MANAGER', '/task-manager', 'Presentation', {
     isIntegrated: true,
   }),

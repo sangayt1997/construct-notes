@@ -18,6 +18,7 @@ import {
   ReceiptText,
   Folder,
   MessageSquareText,
+  StickyNote,
 } from 'lucide-react';
 import type { LucideProps } from 'lucide-react';
 
@@ -75,6 +76,7 @@ const iconMap = {
   ReceiptText,
   Folder,
   MessageSquareText,
+  StickyNote,
 } as const;
 
 export type MenuIconName = keyof typeof iconMap;
