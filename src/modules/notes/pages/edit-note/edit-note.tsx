@@ -5,6 +5,7 @@ import { format } from 'date-fns';
 import { ArrowLeft, Lock, Globe, MoreHorizontal } from 'lucide-react';
 import { useGetNoteById, useUpdateNote } from '../../hooks/use-notes';
 import { useToast } from '@/hooks/use-toast';
+import { Skeleton } from '@/components/ui-kit/skeleton';
 import { Button } from '@/components/ui-kit/button';
 import { Input } from '@/components/ui-kit/input';
 import { Textarea } from '@/components/ui-kit/textarea';
@@ -83,8 +84,28 @@ export function EditNotePage() {
 
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center h-screen w-full">
-        <p className="text-muted-foreground">Loading note...</p>
+      <div className="flex flex-col h-screen w-full bg-background">
+        <div className="flex items-center justify-between p-4 border-b">
+          <Skeleton className="h-9 w-9 rounded-md" />
+          <Skeleton className="h-9 w-9 rounded-md" />
+        </div>
+        <div className="flex-1 p-6 w-full space-y-6">
+          <div className="flex items-center gap-2">
+            <Skeleton className="h-4 w-24" />
+            <Skeleton className="h-5 w-16 rounded-full" />
+            <Skeleton className="h-4 w-36" />
+          </div>
+          <Skeleton className="h-9 w-2/3" />
+          <div className="space-y-3">
+            <Skeleton className="h-4 w-full" />
+            <Skeleton className="h-4 w-full" />
+            <Skeleton className="h-4 w-5/6" />
+            <Skeleton className="h-4 w-3/4" />
+          </div>
+        </div>
+        <div className="p-4 border-t flex items-center justify-end">
+          <Skeleton className="h-9 w-28 rounded-md" />
+        </div>
       </div>
     );
   }

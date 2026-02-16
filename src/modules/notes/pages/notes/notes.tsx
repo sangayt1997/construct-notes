@@ -8,6 +8,7 @@ import { NotesSearch } from '../../components/notes-search/notes-search';
 import { NotesEmptyState } from '../../components/notes-empty-state/notes-empty-state';
 import { NoteCard } from '../../components/note-card/note-card';
 import { useToast } from '@/hooks/use-toast';
+import { Skeleton } from '@/components/ui-kit/skeleton';
 import { useAuthStore } from '@/state/store/auth';
 import {
   AlertDialog,
@@ -153,8 +154,26 @@ export function NotesPage() {
       <NotesSearch value={searchQuery} onChange={setSearchQuery} />
 
       {isLoading ? (
-        <div className="flex items-center justify-center h-64">
-          <p className="text-muted-foreground">Loading notes...</p>
+        <div className="space-y-6">
+          <div>
+            <Skeleton className="h-4 w-20 mb-3" />
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {Array.from({ length: 6 }).map((_, i) => (
+                <div key={i} className="rounded-lg border bg-card p-4 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <Skeleton className="h-5 w-3/4" />
+                    <Skeleton className="h-5 w-5 rounded-full" />
+                  </div>
+                  <Skeleton className="h-4 w-full" />
+                  <Skeleton className="h-4 w-2/3" />
+                  <div className="flex items-center justify-between pt-2">
+                    <Skeleton className="h-3 w-16" />
+                    <Skeleton className="h-3 w-24" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       ) : totalCount === 0 && !debouncedSearchQuery ? (
         <NotesEmptyState />
